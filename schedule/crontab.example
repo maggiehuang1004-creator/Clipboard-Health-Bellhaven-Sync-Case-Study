@@ -1,0 +1,17 @@
+# Daily ownership sync.
+#
+# Install on the host that also serves the review app (they share data/state.db):
+#     crontab -e      and paste the two lines below, with the path adjusted.
+#
+# What it does: 06:15 every day, run the read-only pipeline (scrape the website,
+# read the CRM, refresh the review queue). It never writes to the CRM; reviewers
+# approve or reject in the review app afterwards.
+#
+#   flock -n   skips the run if yesterday's is somehow still going (no overlap).
+#   exit code  the command exits non-zero when a safety check fails (site down,
+#              scrape collapsed, CRM unreachable). The `||` branch then prints one
+#              line, and cron mails any output to MAILTO, so a failed run is noticed.
+#   re-runs    are safe: decided proposals are never proposed again (see README).
+
+MAILTO=crm-ops@example.com
+15 6 * * * cd /opt/bellhaven-sync && flock -n data/run.lock python3 -m bellhaven_sync run --trigger schedule >> data/sync.log 2>&1 || echo "bellhaven-sync: daily run failed, see /opt/bellhaven-sync/data/sync.log"

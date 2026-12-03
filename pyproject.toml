@@ -1,0 +1,7 @@
+[project]
+name = "bellhaven-sync"
+version = "1.0.0"
+description = "Keeps CRM ownership links in line with an operator's website, with human review before any write."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []   # standard library only

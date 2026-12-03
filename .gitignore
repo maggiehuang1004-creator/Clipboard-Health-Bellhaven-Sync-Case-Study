@@ -1,0 +1,12 @@
+# secrets and local state: never commit
+.env
+data/
+
+# python
+__pycache__/
+*.pyc
+
+# editor / assistant settings
+.claude/
+.vscode/
+.idea/
